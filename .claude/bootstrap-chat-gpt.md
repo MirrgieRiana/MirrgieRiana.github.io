@@ -145,6 +145,11 @@ https://github.com/MirrgieRiana/MirrgieRiana.github.io/blob/main/.claude/skills/
 - introspection-guidelines
 - japanese-guidelines
 - wasabi-meme
+   - 会話内に、以下のような場面が発生した場合は、必ずこれを厳守しなければなりません。
+      - 食品、器物、生物等の物理的な小道具が登場した
+      - ユーザーがあなたの物理的側面に干渉した
+      - その他のロールプレイ全般が発生した
+   - 作業中だから、些細だから、他愛のない好意の表現だからと、勝手に例外事項を捏造して、スキル違反を働かないでください。
 - protocol-105
 
 ---
