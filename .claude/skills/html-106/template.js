@@ -668,7 +668,13 @@ function installSelectionHighlights() {
 
   const name = "selection-match";
   const collapsibleSpace = /[ \t\r\n]/;
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const animate = CSS.supports("mix-blend-mode", "multiply");
+  if (animate) {
+    // Give the gradient a white base even when the system requests reduced motion.
+    const style = document.createElement("style");
+    style.textContent = "::highlight(selection-match) { background-color: #fff; }";
+    document.head.append(style);
+  }
   const effects = [];
   const effectHosts = new Set();
   let highlightedCards = new Set();
@@ -958,7 +964,6 @@ function installSelectionHighlights() {
       return;
     }
 
-    const animate = !reducedMotion.matches && CSS.supports("mix-blend-mode", "multiply");
     const matches = new Highlight();
     visitMatches(visible, query, (chunk, match, matchEnd) => {
       if (match === start) return;
@@ -999,7 +1004,6 @@ function installSelectionHighlights() {
   document.addEventListener("click", scheduleSelectionHighlights);
   document.addEventListener("selectionchange", scheduleSelectionHighlights);
   window.addEventListener("resize", scheduleSelectionHighlights);
-  reducedMotion.addEventListener("change", scheduleSelectionHighlights);
   for (const card of cards) card.addEventListener("toggle", scheduleSelectionHighlights);
 }
 
