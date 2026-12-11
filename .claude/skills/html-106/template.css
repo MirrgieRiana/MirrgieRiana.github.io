@@ -160,10 +160,8 @@ pre:has(> .diff-break-layer) { position: relative; }
 .diff-break.removed { color: #722a31; background: var(--diff-removed-inline); }
 .diff-break::before { content: "↵"; }
 ::highlight(selection-match) { background-color: #ffe69c; }
-@media (prefers-reduced-motion: no-preference) {
-  @supports (mix-blend-mode: multiply) {
-    ::highlight(selection-match) { background-color: #fff; }
-  }
+@supports (mix-blend-mode: multiply) {
+  ::highlight(selection-match) { background-color: #fff; }
 }
 .selection-match-host, .card[data-selection-match-inside] { position: relative; }
 .selection-match-sheen, .card[data-selection-match-inside]::after {
@@ -178,14 +176,12 @@ pre:has(> .diff-break-layer) { position: relative; }
   border-radius: inherit;
   border: 2px solid #ffe69c;
 }
-@media (prefers-reduced-motion: no-preference) {
-  @supports (mask-composite: exclude) {
-    .card[data-selection-match-inside]::after {
-      border: 0;
-      padding: 2px;
-      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      mask-composite: exclude;
-    }
+@supports (mask-composite: exclude) {
+  .card[data-selection-match-inside]::after {
+    border: 0;
+    padding: 2px;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
   }
 }
 .selection-match-sheen, .card[data-selection-match-inside]::after {
@@ -198,9 +194,6 @@ pre:has(> .diff-break-layer) { position: relative; }
       #fff 33% 37%, color-mix(in srgb, #f8ccef 90%, #fff) 43%, #fff 49% 50%);
   background-size: 112px 112px;
   animation: selection-match-flow 3.25s linear infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .card[data-selection-match-inside]::after { background-image: none; animation: none; }
 }
 @supports not (mask-composite: exclude) {
   .card[data-selection-match-inside]::after { background-image: none; animation: none; }

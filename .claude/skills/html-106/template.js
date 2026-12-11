@@ -669,12 +669,6 @@ function installSelectionHighlights() {
   const name = "selection-match";
   const collapsibleSpace = /[ \t\r\n]/;
   const animate = CSS.supports("mix-blend-mode", "multiply");
-  if (animate) {
-    // Give the gradient a white base even when the system requests reduced motion.
-    const style = document.createElement("style");
-    style.textContent = "::highlight(selection-match) { background-color: #fff; }";
-    document.head.append(style);
-  }
   const effects = [];
   const effectHosts = new Set();
   let highlightedCards = new Set();
